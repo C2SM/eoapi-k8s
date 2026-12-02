@@ -64,10 +64,12 @@
       type: image/jpeg
       title: "NASA GIBS: MODIS_Aqua_CorrectedReflectance_TrueColor, 2021-03-10"
     description: |
-      Land products from the Moderate Resolution Imaging Spectroradiometer on
-      NASA's Terra (morning orbit, since 2000) and Aqua (afternoon orbit, since
-      2002) satellites, distributed by the LP DAAC. 36 spectral bands at 250 m to
-      1 km.
+      Products of the Moderate Resolution Imaging Spectroradiometer on NASA's
+      Terra (morning orbit, since 2000) and Aqua (afternoon orbit, since 2002)
+      satellites: land products from the LP DAAC; calibrated radiances,
+      geolocation, cloud, atmosphere and aerosol products from LAADS. 36
+      spectral bands at 250 m to 1 km. MODIS ocean colour and snow and ice are
+      under *Ocean & surface water* and *Snow & ice*.
 
       Titles follow NASA's pattern *platform / product / cadence / level / grid /
       version*: `Terra+Aqua` means combined, `SIN Grid` products are tiled,
@@ -193,8 +195,42 @@
         type: image/jpeg
         title: "NASA GIBS: MODIS_Aqua_CorrectedReflectance_TrueColor, MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth, 2019-11-20"
       description: |
-        Downward shortwave and surface radiation, and aerosol optical depth over
-        land.
+        Downward shortwave and surface radiation, and MAIAC aerosol optical depth
+        over land, from the LP DAAC; Level 2 aerosol swaths over land and ocean
+        from LAADS.
+
+    - id: modis-radiances
+      title: MODIS calibrated radiances
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_Bands721&STYLES=&SRS=EPSG:4326&BBOX=-125,38.2764,-117,41.7236&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-08-20"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_Bands721, 2021-08-20"
+      description: |
+        Level 1B calibrated radiances of the 36 bands at 250 m, 500 m and 1 km, in
+        5-minute swaths, from LAADS.
+
+    - id: modis-geolocation
+      title: MODIS geolocation
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=4,44.0463,14,47.9537&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2022-07-20"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2022-07-20"
+      description: |
+        Level 1A geolocation fields (latitude, longitude, height, viewing and solar
+        angles) for the 5-minute swaths, needed to work with the Level 1 and Level 2
+        products.
+
+    - id: modis-clouds-atmosphere
+      title: MODIS clouds & atmosphere
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Aqua_Cloud_Top_Temp_Day&STYLES=&SRS=EPSG:4326&BBOX=-160,-90,160,90&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-07-15"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Aqua_Cloud_Top_Temp_Day, 2021-07-15"
+      description: |
+        The MODIS atmosphere products from LAADS: cloud mask, cloud properties,
+        water vapour, temperature and moisture profiles, the joint aerosol, cloud,
+        water vapour and ozone grids, and subsets over AERONET, FLUXNET and BELMANIP
+        sites; also near-real-time swaths from LANCE.
 
   - id: viirs
     title: VIIRS
@@ -203,10 +239,11 @@
       type: image/jpeg
       title: "NASA GIBS: VIIRS_SNPP_CorrectedReflectance_TrueColor, 2022-07-20"
     description: |
-      Land products from the Visible Infrared Imaging Radiometer Suite on Suomi
-      NPP (since 2011), NOAA-20 / JPSS-1 (since 2017) and NOAA-21 / JPSS-2
-      (since 2022), distributed by the LP DAAC. VIIRS continues the MODIS land
-      record at 375 m and 750 m.
+      Products of the Visible Infrared Imaging Radiometer Suite on Suomi NPP
+      (since 2011), NOAA-20 / JPSS-1 (since 2017) and NOAA-21 / JPSS-2 (since
+      2022): land products from the LP DAAC; calibrated radiances, geolocation,
+      cloud, atmosphere, aerosol and nighttime-light products from LAADS. VIIRS
+      continues the MODIS record at 375 m and 750 m.
 
       Titles name the satellite (`NPP`, `JPSS1`, `JPSS2`) and the version
       (`V001`, `V002`).
@@ -366,7 +403,9 @@
         type: image/jpeg
         title: "NASA GIBS: VIIRS_NOAA20_CorrectedReflectance_TrueColor, VIIRS_NOAA20_AOD_Deep_Blue_Land_Ocean, 2023-06-07"
       description: |
-        Downward shortwave radiation and aerosol optical thickness over land.
+        Downward shortwave radiation and land aerosol optical thickness from the
+        LP DAAC; Dark Target and Deep Blue aerosol swaths and daily and monthly
+        grids, over land and ocean, from LAADS.
     - id: viirs-geolocation
       title: VIIRS geolocation
       preview:
@@ -374,8 +413,40 @@
         type: image/jpeg
         title: "NASA GIBS: VIIRS_Black_Marble, 2016-01-01"
       description: |
-        Terrain-corrected geolocation for the VIIRS moderate-resolution bands,
-        needed to work with the Level 1 and Level 2 swath products.
+        Terrain-corrected geolocation for the VIIRS imagery (375 m),
+        moderate-resolution (750 m) and day/night bands, needed to work with the
+        Level 1 and Level 2 swath products.
+
+    - id: viirs-radiances
+      title: VIIRS calibrated radiances
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=VIIRS_SNPP_CorrectedReflectance_BandsM11-I2-I1&STYLES=&SRS=EPSG:4326&BBOX=19,36.7391,27,40.2609&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-08-08"
+        type: image/jpeg
+        title: "NASA GIBS: VIIRS_SNPP_CorrectedReflectance_BandsM11-I2-I1, 2021-08-08"
+      description: |
+        Level 1B swaths of the imagery (375 m), moderate-resolution (750 m) and
+        day/night bands, from LAADS.
+
+    - id: viirs-clouds-atmosphere
+      title: VIIRS clouds & atmosphere
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=VIIRS_NOAA20_Cloud_Top_Height_Day&STYLES=&SRS=EPSG:4326&BBOX=-160,-90,160,90&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-07-15"
+        type: image/jpeg
+        title: "NASA GIBS: VIIRS_NOAA20_Cloud_Top_Height_Day, 2021-07-15"
+      description: |
+        Cloud mask, cloud properties, cirrus reflectance, water vapour and
+        VIIRS+CrIS fusion products continuing the MODIS atmosphere record, from
+        LAADS.
+
+    - id: viirs-nighttime-lights
+      title: VIIRS nighttime lights
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=VIIRS_Black_Marble&STYLES=&SRS=EPSG:4326&BBOX=64,14.1769,94,29.8231&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2016-01-01"
+        type: image/jpeg
+        title: "NASA GIBS: VIIRS_Black_Marble, 2016-01-01"
+      description: |
+        Black Marble: daily, monthly and yearly nighttime lights corrected for
+        moonlight, and gridded day/night band radiances, at 15 arc-seconds.
 
   - id: land-missions
     title: Other land missions
@@ -384,9 +455,10 @@
       type: image/jpeg
       title: "NASA GIBS: HLS_S30_Nadir_BRDF_Adjusted_Reflectance, 2023-04-02"
     description: |
-      Land-surface products from the LP DAAC outside the MODIS and VIIRS
-      families: space-station instruments, lidar, elevation, Landsat-based
-      records and model output.
+      Land-surface products outside the MODIS and VIIRS families:
+      space-station instruments, lidar, elevation, Landsat-based records and
+      model output from the LP DAAC and ORNL DAAC, the AVHRR long-term record
+      from LAADS and SMAP soil moisture from NSIDC.
     children:
     - id: ecostress
       title: ECOSTRESS
@@ -513,6 +585,28 @@
         Gridded land surface temperature records from low-Earth-orbit and
         geostationary satellites.
 
+    - id: avhrr-ltdr
+      title: AVHRR long-term data record
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry,MODIS_Terra_L3_NDVI_16Day&STYLES=&SRS=EPSG:4326&BBOX=-160,-90,160,90&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-06-26"
+        type: image/jpeg
+        title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry, MODIS_Terra_L3_NDVI_16Day, 2021-06-26"
+      description: |
+        Daily 0.05° global top-of-atmosphere and surface reflectance and NDVI from
+        the AVHRR on NOAA-7 to NOAA-19 and MetOp-B, from LAADS.
+
+    - id: smap-soil-moisture
+      title: SMAP soil moisture
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=SMAP_L4_Analyzed_Surface_Soil_Moisture&STYLES=&SRS=EPSG:4326&BBOX=-160,-90,160,90&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-07-15"
+        type: image/jpeg
+        title: "NASA GIBS: SMAP_L4_Analyzed_Surface_Soil_Moisture, 2021-07-15"
+      description: |
+        Soil Moisture Active Passive radiometer and radar products from NSIDC:
+        brightness temperatures, soil moisture, freeze/thaw state and Level 4 soil
+        moisture and carbon analyses; with Aquarius soil moisture, freeze/thaw and
+        polar sea surface salinity, and the SMAPVEX and CLASIC field campaigns.
+
   - id: field-campaigns
     title: Field campaigns
     preview:
@@ -520,10 +614,11 @@
       type: image/jpeg
       title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry, IMERG_Precipitation_Rate, 2005-08-29"
     description: |
-      Airborne and ground-based measurements from NASA field campaigns, archived
-      at the Global Hydrometeorology Resource Center (GHRC DAAC): radars,
-      radiometers, lidars, dropsondes, disdrometers, lightning sensors and
-      aircraft navigation data.
+      Airborne and ground-based measurements from NASA field campaigns: from the
+      Global Hydrometeorology Resource Center (GHRC DAAC) radars, radiometers,
+      lidars, dropsondes, disdrometers, lightning sensors and aircraft
+      navigation data; from the Atmospheric Science Data Center (ASDC)
+      atmospheric chemistry, ozone, aerosol and air-quality campaigns.
     children:
     - id: gpm-ground-validation
       title: GPM ground validation
@@ -732,6 +827,57 @@
         radar, dropsondes and radiosondes, profiling water vapour, clouds and
         precipitation.
 
+    - id: campaign-gte
+      title: Global Tropospheric Experiment
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=-65,-20.2531,-35,-3.7469&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2019-08-20"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2019-08-20"
+      description: |
+        NASA's Global Tropospheric Experiment: ABLE, CITE, PEM West, PEM Tropics,
+        TRACE-A and TRACE-P aircraft chemistry missions, with their ground, sonde
+        and merged data.
+
+    - id: campaign-stratosphere
+      title: Stratospheric ozone campaigns
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg3413/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:3413&BBOX=-4000000,-2250000,4000000,2250000&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2020-03-20"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2020-03-20"
+      description: |
+        Aircraft studies of polar and mid-latitude ozone loss: AASE, AASE II, STEP,
+        SPADE and ASHOE/MAESA.
+
+    - id: campaign-arcsix
+      title: ARCSIX
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg3413/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:3413&BBOX=-4000000,-2250000,4000000,2250000&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2024-06-01"
+        type: image/jpeg
+        title: "NASA GIBS: VIIRS_NOAA20_CorrectedReflectance_TrueColor, 2024-06-01"
+      description: |
+        Arctic Radiation-Cloud-Aerosol-Surface Interaction Experiment, 2024:
+        aircraft flights over the Arctic sea ice.
+
+    - id: campaign-pace-pax
+      title: PACE-PAX
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=-124,32.1347,-116,35.8653&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2024-09-15"
+        type: image/jpeg
+        title: "NASA GIBS: VIIRS_NOAA20_CorrectedReflectance_TrueColor, 2024-09-15"
+      description: |
+        PACE Postlaunch Airborne eXperiment, 2024: ER-2 and Twin Otter measurements
+        off California for the validation of PACE.
+
+    - id: campaign-air-quality
+      title: Air quality campaigns
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Aqua_CorrectedReflectance_TrueColor,MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth&STYLES=&SRS=EPSG:4326&BBOX=121,33.2696,133,38.7304&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2024-02-15"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Aqua_CorrectedReflectance_TrueColor, MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth, 2024-02-15"
+      description: |
+        Air-quality studies: ASIA-AQ (2024), STAQS (2023), the Student Airborne
+        Research Program and low-cost sensor networks.
+
   - id: atmosphere
     title: Atmosphere & climate records
     preview:
@@ -740,7 +886,10 @@
       title: "NASA GIBS: CERES_EBAF_TOA_Longwave_Flux_All_Sky_Monthly, 2016-07-01"
     description: |
       Satellite records of the atmosphere and the air-sea interface, from
-      decades-long passive microwave series to new polar CubeSats.
+      decades-long passive microwave series to new polar CubeSats: the Earth's
+      radiation budget (CERES), lidar (CALIPSO), multi-angle imaging (MISR),
+      the view from L1 (DSCOVR), geostationary aerosol and air quality (TEMPO),
+      and the Nimbus heritage.
     children:
     - id: passive-microwave
       title: Passive microwave records
@@ -754,6 +903,9 @@
         anomalies from the lower troposphere to the lower stratosphere,
         enhanced-resolution brightness temperatures, and climatologies built on
         them, such as SeaFlux, hail and tropical cyclone precipitation features.
+        From NSIDC: SMMR, SSM/I-SSMIS and AMSR-E/AMSR2 brightness temperatures
+        and ocean, rain and soil products, and the enhanced-resolution
+        EASE-Grid 2.0 records.
     - id: prefire
       title: PREFIRE
       preview:
@@ -774,7 +926,8 @@
       description: |
         Stratospheric Aerosol and Gas Experiment III on the International Space
         Station: solar occultation profiles of ozone, aerosol and other trace
-        species.
+        species; and GloSSAC, the Global Space-based Stratospheric Aerosol
+        Climatology.
     - id: nldas
       title: NLDAS
       preview:
@@ -794,6 +947,86 @@
         gap winds and upwelling (RASI), Gulf of Mexico sediment (SANDS),
         high-impact weather in South Asia (HIWAT), NASA SPoRT's Land
         Information System and a global geostationary infrared composite.
+
+    - id: geostationary-aerosol
+      title: Geostationary aerosol
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Aqua_CorrectedReflectance_TrueColor,MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth&STYLES=&SRS=EPSG:4326&BBOX=-85,36.2227,-65,44.7773&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2023-06-07"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Aqua_CorrectedReflectance_TrueColor, MODIS_Combined_MAIAC_L2G_AerosolOpticalDepth, 2023-06-07"
+      description: |
+        Dark Target and Deep Blue aerosol from the GOES-16/17 ABI and Himawari-8/9
+        AHI full disks, and merged geostationary and polar-orbiting aerosol grids,
+        from LAADS.
+
+    - id: calipso
+      title: CALIPSO
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Aqua_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=-45,9.9755,-15,26.0245&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2020-06-20"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Aqua_CorrectedReflectance_TrueColor, 2020-06-20"
+      description: |
+        Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observations: the
+        CALIOP lidar from Level 0 to Level 3 (backscatter profiles, cloud and
+        aerosol layers, vertical feature mask, polar stratospheric clouds, blowing
+        snow), the imaging infrared radiometer and the wide field camera. Granules
+        are ground tracks.
+
+    - id: ceres
+      title: CERES
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=CERES_EBAF_TOA_Shortwave_Flux_All_Sky_Monthly&STYLES=&SRS=EPSG:4326&BBOX=-160,-90,160,90&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2016-07-01"
+        type: image/jpeg
+        title: "NASA GIBS: CERES_EBAF_TOA_Shortwave_Flux_All_Sky_Monthly, 2016-07-01"
+      description: |
+        Clouds and the Earth's Radiant Energy System on TRMM, Terra, Aqua, Suomi NPP
+        and NOAA-20: footprint fluxes, cloud and radiative swaths, time-interpolated
+        and synoptic grids, EBAF, FLASHFlux and SatCORPS geostationary cloud
+        products.
+
+    - id: misr
+      title: MISR
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MISR_Radiance_Average_Infrared_Color_Monthly&STYLES=&SRS=EPSG:4326&BBOX=-160,-90,160,90&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2016-07-01"
+        type: image/jpeg
+        title: "NASA GIBS: MISR_Radiance_Average_Infrared_Color_Monthly, 2016-07-01"
+      description: |
+        Multi-angle Imaging SpectroRadiometer on Terra: nine cameras from nadir to
+        70.5°. Radiances, geometric parameters, aerosol, cloud and land products,
+        and regional subsets for field campaigns.
+
+    - id: dscovr
+      title: DSCOVR
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_NextGeneration&STYLES=&SRS=EPSG:4326&BBOX=-160,-90,160,90&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg"
+        type: image/jpeg
+        title: "NASA GIBS: BlueMarble_NextGeneration"
+      description: |
+        Deep Space Climate Observatory at the Sun-Earth L1 point: EPIC images of the
+        whole sunlit Earth and their Level 2 to 4 products (ozone, aerosol, cloud,
+        vegetation, glint), and NISTAR whole-disk radiometry.
+
+    - id: tempo
+      title: TEMPO
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry,TEMPO_L3_NO2_Vertical_Column_Troposphere&STYLES=&SRS=EPSG:4326&BBOX=-120,26.9186,-70,49.0814&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2024-07-15"
+        type: image/jpeg
+        title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry, TEMPO_L3_NO2_Vertical_Column_Troposphere, 2024-07-15"
+      description: |
+        Tropospheric Emissions: Monitoring of Pollution, the geostationary
+        air-quality spectrometer over North America: radiances, cloud and
+        trace-gas products.
+
+    - id: nimbus-heritage
+      title: Nimbus
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326&BBOX=-90,5.6430,10,54.3570&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg"
+        type: image/jpeg
+        title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry"
+      description: |
+        Imagery and radiometry from the Nimbus satellites of the 1960s and 1970s,
+        digitised: camera images (AVCS, IDCS) and infrared radiometer swaths (HRIR,
+        THIR).
 
   - id: lightning
     title: Lightning
@@ -834,6 +1067,82 @@
         Lightning Mapping Arrays, LDAR, field mills and the World Wide Lightning
         Location Network.
 
+  - id: cryosphere
+    title: Snow & ice
+    preview:
+      href: "https://gibs.earthdata.nasa.gov/wms/epsg3413/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=AMSRU2_Sea_Ice_Concentration_12km&STYLES=&SRS=EPSG:3413&BBOX=-4000000,-2250000,4000000,2250000&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2024-03-15"
+      type: image/jpeg
+      title: "NASA GIBS: AMSRU2_Sea_Ice_Concentration_12km, 2024-03-15"
+    description: |
+      Snow, sea ice, glaciers and ice sheets from NSIDC: satellite altimetry,
+      airborne surveys, field campaigns, and snow and ice products from MODIS,
+      VIIRS and passive microwave.
+    children:
+    - id: icesat
+      title: ICESat, ICESat-2 & CryoSat-2
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg3031/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:3031&BBOX=-4000000,-2250000,4000000,2250000&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-12-15"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2021-12-15"
+      description: |
+        Laser altimetry from ICESat (GLAS) and ICESat-2 (ATLAS), and CryoSat-2 radar
+        altimetry: land and sea ice heights, sea ice thickness and derived products.
+
+    - id: icebridge-airborne
+      title: Airborne ice surveys (IceBridge, LVIS)
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg3413/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:3413&BBOX=-1550000,-2843750,1450000,-1156250&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2019-05-01"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2019-05-01"
+      description: |
+        Operation IceBridge and its precursors: laser altimetry, radar sounding,
+        gravimetry and imagery over Greenland, Antarctica and the Arctic; and LVIS
+        lidar waveforms from IceBridge, ABoVE and AfriSAR.
+
+    - id: snowex
+      title: SnowEx
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=-110.5,37.6886,-104.5,40.3114&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2020-02-10"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2020-02-10"
+      description: |
+        NASA's SnowEx campaigns and the Airborne Snow Observatory: snow depth,
+        density and microstructure, ground-penetrating radar, lidar and in-situ
+        measurements.
+
+    - id: snow-sea-ice
+      title: Snow cover & sea ice
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry,MODIS_Terra_NDSI_Snow_Cover&STYLES=&SRS=EPSG:4326&BBOX=3,43.2648,17,48.7352&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-02-15"
+        type: image/jpeg
+        title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry, MODIS_Terra_NDSI_Snow_Cover, 2021-02-15"
+      description: |
+        Snow cover, snow water equivalent, sea ice and ice surface temperature from
+        MODIS, VIIRS and passive microwave, the combined Northern Hemisphere state
+        of the cryosphere, and snow reanalyses.
+
+    - id: ice-sheets-glaciers
+      title: Ice sheets & glaciers
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg3413/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:3413&BBOX=-1550000,-2843750,1450000,-1156250&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-07-20"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2021-07-20"
+      description: |
+        Greenland and Antarctic ice velocity, surface melt, terminus positions,
+        elevation and ice sheet structure (MEaSUREs, ITS_LIVE), and global glacier
+        products.
+
+    - id: high-mountain-asia
+      title: High Mountain Asia
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=73,26.2757,97,37.7243&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-11-10"
+        type: image/jpeg
+        title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2021-11-10"
+      description: |
+        NASA's High Mountain Asia team: elevation models, glacier, snow and
+        hydrology products for the Himalaya, Karakoram and Tibetan Plateau.
+
+
   - id: ocean-surface-water
     title: Ocean & surface water
     preview:
@@ -841,8 +1150,8 @@
       type: image/jpeg
       title: "NASA GIBS: BlueMarble_NextGeneration, GHRSST_L4_MUR_Sea_Surface_Temperature, 2023-08-15"
     description: |
-      Sea surface temperature and salinity, ocean simulations, and surface water
-      from SWOT and OPERA.
+      Sea surface temperature and salinity, ocean colour, ocean simulations, and
+      surface water from SWOT and OPERA.
     children:
     - id: swot
       title: SWOT
@@ -862,7 +1171,8 @@
         type: image/jpeg
         title: "NASA GIBS: GHRSST_L4_MUR_Sea_Surface_Temperature, 2023-04-15"
       description: |
-        GHRSST Level 2P sea surface temperature from VIIRS and MODIS.
+        GHRSST sea surface temperature: Level 2P swaths and Level 3 and 4
+        products from many sensors and producers, and regional analyses.
     - id: smap-salinity
       title: Sea surface salinity (SMAP)
       preview:
@@ -890,6 +1200,72 @@
       description: |
         Hourly ~2 km MITgcm LLC4320 ocean model output for the New Caledonia and
         Southern Ocean regions, prepared for SWOT.
+
+    - id: ocean-color
+      title: Ocean colour
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry,OCI_PACE_Chlorophyll_a&STYLES=&SRS=EPSG:4326&BBOX=-90,21.1768,-30,48.8232&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2024-07-15"
+        type: image/jpeg
+        title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry, OCI_PACE_Chlorophyll_a, 2024-07-15"
+      description: |
+        Ocean colour from the Ocean Biology DAAC: Level 1 to 4 products
+        (chlorophyll, inherent optical properties, remote-sensing reflectance,
+        particulate carbon, photosynthetically available radiation ...) from PACE,
+        MODIS, VIIRS, OLCI, MERIS, SeaWiFS and earlier sensors, standard and
+        near-real-time; with Sentinel-3 and MERIS Level 1 and land products from
+        LAADS.
+      children:
+      - id: ocean-color-pace
+        title: PACE
+        preview:
+          href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry,OCI_PACE_Chlorophyll_a&STYLES=&SRS=EPSG:4326&BBOX=-22,45.6612,2,54.3388&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2024-05-10"
+          type: image/jpeg
+          title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry, OCI_PACE_Chlorophyll_a, 2024-05-10"
+        description: |
+          Plankton, Aerosol, Cloud, ocean Ecosystem (launched 2024): the hyperspectral
+          Ocean Color Instrument from Level 1 to Level 4, and the HARP2 and SPEXone
+          polarimeters.
+
+      - id: ocean-color-modis
+        title: MODIS (Aqua, Terra)
+        preview:
+          href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Aqua_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=-12,51.6856,2,56.3144&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-05-10"
+          type: image/jpeg
+          title: "NASA GIBS: MODIS_Aqua_CorrectedReflectance_TrueColor, 2021-05-10"
+        description: |
+          MODIS ocean colour from Aqua and Terra: Level 2 regional swaths and Level 3
+          and 4 binned and mapped products, standard and near-real-time.
+
+      - id: ocean-color-viirs
+        title: VIIRS (Suomi NPP, NOAA-20, NOAA-21)
+        preview:
+          href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry,VIIRS_NOAA20_Chlorophyll_a&STYLES=&SRS=EPSG:4326&BBOX=-85,31.3512,-55,44.6488&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-07-15"
+          type: image/jpeg
+          title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry, VIIRS_NOAA20_Chlorophyll_a, 2021-07-15"
+        description: |
+          VIIRS ocean colour from Suomi NPP, NOAA-20 and NOAA-21: Level 2 regional
+          swaths and Level 3 binned and mapped products, standard and near-real-time.
+
+      - id: ocean-color-olci-meris
+        title: OLCI, SLSTR & MERIS
+        preview:
+          href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG:4326&BBOX=14,56.2115,26,59.7885&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2018-07-25"
+          type: image/jpeg
+          title: "NASA GIBS: MODIS_Terra_CorrectedReflectance_TrueColor, 2018-07-25"
+        description: |
+          Sentinel-3A/B OLCI and Envisat MERIS ocean colour and inland-water products
+          from the Ocean Biology DAAC; and from LAADS, Sentinel-3 OLCI and SLSTR Level
+          1 and land products and MERIS Level 1 and 2.
+
+      - id: ocean-color-heritage
+        title: SeaWiFS, OCTS, CZCS & others
+        preview:
+          href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry,VIIRS_SNPP_L2_Chlorophyll_A&STYLES=&SRS=EPSG:4326&BBOX=47,6.8500,77,23.1500&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2021-02-15"
+          type: image/jpeg
+          title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry, VIIRS_SNPP_L2_Chlorophyll_A, 2021-02-15"
+        description: |
+          Earlier and smaller missions: SeaWiFS, OCTS, CZCS, GOCI and HawkEye.
+
 
   - id: sar
     title: Synthetic aperture radar

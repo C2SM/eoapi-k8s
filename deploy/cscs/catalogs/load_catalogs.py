@@ -68,10 +68,23 @@ def modis_viirs_family(title):
     return first_match(title, FAMILY_RULES)
 
 
-def viirs_satellite(title):
-    # "VIIRS/NPP+JPSS1 ..." is filed with NPP.
-    platform = title.split()[0].split("/")[1]
-    return "npp" if platform.startswith("NPP") else platform.lower()
+# LP DAAC titles name the satellite "VIIRS/NPP", LAADS ones also "SNPP VIIRS",
+# "VIIRS/NOAA20". NPP first, so that "VIIRS/NPP+JPSS1 ..." is filed with NPP.
+VIIRS_SATELLITES = [
+    ("npp", ["NPP", "SNPP"]),
+    ("jpss1", ["JPSS1", "NOAA20", "NOAA-20"]),
+    ("jpss2", ["JPSS2", "NOAA21", "NOAA-21"]),
+]
+
+
+def sensor_leaf(sensor, family, title):
+    """`<sensor>-<family>`, and the satellite where the tree splits by it."""
+    if family is None:
+        return None
+    if sensor == "viirs" and family in ("brdf-albedo-albedo", "brdf-albedo-model-parameters"):
+        satellite = first_match(title, VIIRS_SATELLITES)
+        return satellite and f"viirs-{family}-{satellite}"
+    return f"{sensor}-{family}"
 
 
 LP_OTHER_RULES = [
@@ -125,9 +138,99 @@ GHRC_RULES = [
 POCLOUD_RULES = [
     ("pre-swot-models", ["Pre-SWOT"]),
     ("swot", ["SWOT"]),
-    ("ghrsst", ["GHRSST"]),
+    ("ghrsst", ["GHRSST", "SST"]),
     ("smap-salinity", ["SMAP"]),
     ("opera-dswx", ["OPERA"]),
+]
+
+# LAADS (and LANCE's near-real-time MODIS): the AVHRR record, geostationary
+# aerosol and Sentinel-3/Envisat apart; MODIS and VIIRS by product kind, the
+# swath-level kinds first, then the land families above. Nighttime lights
+# before the families: their titles say "BRDF-Adjusted".
+LAADS_RULES = [
+    ("avhrr-ltdr", ["AVHRR"]),
+    ("geostationary-aerosol", ["ABI", "AHI", "GEO-LEO", "GEOLEO", "H08"]),
+    ("ocean-color-olci-meris", ["OLCI", "SLSTR", "MERIS", "Full Resolution Full Swath",
+                                "Reduced Resolution Geophysical"]),
+]
+SWATH_RULES = [
+    ("nighttime-lights", ["Nighttime Lights", "Gridded Day Night Band"]),
+    ("geolocation", ["Geolocation"]),
+    ("radiances", ["Calibrated Radiances", "L1B"]),
+    ("clouds-atmosphere", ["Cloud", "Clouds", "Cirrus", "Water Vapor", "Precipitable Water",
+                           "Subsetting", "Fusion"]),
+]
+
+
+def laads_leaf(title):
+    leaf = first_match(title, LAADS_RULES)
+    if leaf:
+        return leaf
+    sensor = "modis" if has(title, "MODIS") else "viirs" if has(title, "VIIRS") else None
+    if sensor is None:
+        return None
+    return sensor_leaf(sensor, first_match(title, SWATH_RULES) or modis_viirs_family(title), title)
+
+
+# OB.DAAC is all ocean colour: by mission, the rest heritage.
+OB_RULES = [
+    ("ocean-color-pace", ["PACE"]),
+    ("ocean-color-modis", ["MODIS"]),
+    ("ocean-color-viirs", ["VIIRS"]),
+    ("ocean-color-olci-meris", ["OLCI", "MERIS"]),
+]
+
+# ASDC's field campaigns by the campaign that starts the title, before the
+# missions: a campaign title may name a satellite it flew under.
+LARC_CAMPAIGNS = [
+    ("campaign-gte", ("ABLE-", "CITE-", "PEM ", "TRACE-")),
+    ("campaign-stratosphere", ("AASE ", "ASHOE", "STEP ", "SPADE ")),
+    ("campaign-arcsix", ("ARCSIX",)),
+    ("campaign-pace-pax", ("PACE-PAX",)),
+    ("campaign-air-quality", ("ASIA-AQ", "STAQS", "Low Cost Sensors", "SARP")),
+]
+LARC_RULES = [
+    ("calipso", ["CALIPSO", "CALIOP"]),
+    ("ceres", ["CERES", "SatCORPS", "FLASHFlux"]),
+    ("misr", ["MISR"]),
+    ("dscovr", ["DSCOVR", "Deep Space Climate Observatory", "NISTAR", "EPIC"]),
+    ("tempo", ["TEMPO"]),
+]
+
+
+def larc_leaf(title):
+    if "PREFIRE" in title:
+        return "prefire"
+    # GloSSAC, the stratospheric aerosol climatology, rests on SAGE.
+    if "SAGE III" in title or "Stratospheric Aerosol Climatology" in title:
+        return "sage-iii"
+    # A CERES title that is only its short name (CER_BDS_Terra-FM2_Edition4).
+    if title.startswith("CER_"):
+        return "ceres"
+    for leaf, prefixes in LARC_CAMPAIGNS:
+        if title.startswith(prefixes):
+            return leaf
+    return first_match(title, LARC_RULES)
+
+
+# NSIDC: missions and campaigns first, then themes; snow and sea ice before
+# passive microwave (snow water equivalent, ice concentration from SMMR and
+# SSM/I), passive microwave before Nimbus (SMMR, ESMR).
+NSIDC_RULES = [
+    ("icesat", ["ICESat", "ATLAS", "GLAS", "CryoSat-2"]),
+    ("icebridge-airborne", ["IceBridge", "LVIS"]),
+    ("snowex", ["SnowEx", "ASO"]),
+    ("smap-soil-moisture", ["SMAP", "SMAPVEX", "Aquarius", "CLASIC07", "PALS", "SMOS"]),
+    ("high-mountain-asia", ["High Mountain Asia"]),
+    ("snow-sea-ice", ["Snow", "Sea Ice", "Ice Concentration", "Ice Concentrations"]),
+    ("ice-sheets-glaciers", ["Greenland", "Antarctica", "Antarctic", "Glacier", "Glaciers", "Glacial",
+                             "Ice Sheet", "Ice Velocity", "ITS_LIVE", "Terminus"]),
+    # After the ice sheets: a Greenland product also has an ice surface temperature.
+    ("snow-sea-ice", ["Ice Surface Temperature", "State of Cryosphere"]),
+    ("passive-microwave", ["AMSR", "AMSR-E", "AMSR2", "SSM/I", "SSMIS", "SMMR", "ESMR",
+                           "Passive Microwave", "Brightness Temperature", "Brightness Temperatures",
+                           "NSCAT", "SASS", "Radar Backscatter"]),
+    ("nimbus-heritage", ["Nimbus"]),
 ]
 
 
@@ -143,14 +246,7 @@ def leaf_for(collection):
     provider = m["provider"] if m else None
     if provider == "LPCLOUD":
         if title.startswith(("MODIS", "VIIRS")):
-            sensor = title[:5].lower()
-            family = modis_viirs_family(title)
-            if family is None:
-                return None
-            leaf = f"{sensor}-{family}"
-            if sensor == "viirs" and family in ("brdf-albedo-albedo", "brdf-albedo-model-parameters"):
-                leaf += "-" + viirs_satellite(title)
-            return leaf
+            return sensor_leaf(title[:5].lower(), modis_viirs_family(title), title)
         return first_match(title, LP_OTHER_RULES)
     if provider == "GHRC_DAAC":
         return first_match(title, GHRC_RULES) or "atmosphere-regional"
@@ -159,11 +255,17 @@ def leaf_for(collection):
     if provider == "ASF":
         return "nisar" if title.startswith("NISAR") else "opera-sentinel-1"
     if provider == "LARC_CLOUD":
-        return "prefire" if "PREFIRE" in title else "sage-iii" if "SAGE III" in title else None
+        return larc_leaf(title)
     if provider == "GES_DISC" and "NLDAS" in title:
         return "nldas"
     if provider == "NSIDC_CPRD":
-        return "passive-microwave"
+        return first_match(title, NSIDC_RULES)
+    if provider in ("LAADS", "LANCEMODIS"):
+        return laads_leaf(title)
+    if provider == "OB_CLOUD":
+        return first_match(title, OB_RULES) or "ocean-color-heritage"
+    if provider == "ORNL_CLOUD":
+        return first_match(title, LP_OTHER_RULES)
     return None
 
 
