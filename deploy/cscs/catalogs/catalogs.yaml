@@ -35,14 +35,16 @@
     own data, the image is an illustration of the same region or theme.
   children:
 
-  - id: c2sm-model-output
-    title: C2SM model output
+  - id: c2sm-simulation-data
+    title: C2SM Simulation Data
     preview:
       href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=MERRA2_Surface_Wind_Speed_Monthly&STYLES=&SRS=EPSG:4326&BBOX=-160,-90,160,90&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg&TIME=2023-08-01"
       type: image/jpeg
       title: "NASA GIBS: MERRA2_Surface_Wind_Speed_Monthly, 2023-08-01"
     description: |
-      Simulations produced or post-processed at C2SM and stored at CSCS.
+      Simulation data catalogued by C2SM: runs produced or post-processed at
+      C2SM and stored at CSCS, and climate model archives kept on the IAC
+      servers at ETH Zurich.
     children:
     - id: dyamond
       title: DYAMOND
@@ -66,6 +68,18 @@
       - dyamond-r02b08_shallow_only  # DYAMOND ICON R02B08 shallow-convection-only (~10 km)
       - dyamond-r02b10  # DYAMOND ICON R02B10 (~2.5 km)
       - dyamond-r02b06_icon-exclaim  # DYAMOND ICON-EXCLAIM R02B06 (~40 km)
+    - id: iac
+      title: IAC
+      preview:
+        href: "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326&BBOX=-30,27,50,72&WIDTH=640&HEIGHT=360&FORMAT=image/jpeg"
+        type: image/jpeg
+        title: "NASA GIBS: BlueMarble_ShadedRelief_Bathymetry"
+      description: |
+        Climate model archives kept on the servers of the Institute for
+        Atmospheric and Climate Science (IAC) at ETH Zurich, catalogued in
+        place: the catalogue locates the files and does not serve them.
+      collections:
+      - c2sm-cordex-cmip5  # CORDEX (CMIP5)
 
   - id: modis
     title: MODIS
